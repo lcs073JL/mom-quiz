@@ -5,7 +5,7 @@ const menu = document.querySelector("#share-menu");
 const takeawayDialog = document.querySelector("#takeaway-dialog");
 const assets = window.workrightAssets;
 const symbols = ["star", "triangle", "square", "circle"];
-const cardColours = ["#f1e5fa", "#fff3bc", "#edf4d6", "#ffe1ce"];
+const cardColours = ["#E8A6C7", "#DDF45B", "#d6eadf", "#fbd0c9"];
 const resourcesUrl = "https://www.mom.gov.sg/employment-practices/employment-act/workright";
 const quizUrl = new URL(location.pathname, location.href).href;
 const selections = Array(quiz.questions.length).fill(null);
@@ -213,7 +213,7 @@ function drawSymbol(ctx, index, x, y, size) {
   } else {
     ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
   }
-  ctx.fillStyle = "#17162e";
+  ctx.fillStyle = "#202020";
   ctx.fill();
 }
 
@@ -230,21 +230,21 @@ async function prepareShareImage(index) {
   canvas.height = 1350;
   const ctx = canvas.getContext("2d");
   ctx.scale(3, 3);
-  ctx.fillStyle = "#fff9ef";
+  ctx.fillStyle = "#FFF6E8";
   ctx.fillRect(0, 0, 360, 450);
-  ctx.fillStyle = "#ff761b";
+  ctx.fillStyle = "#F24B43";
   ctx.beginPath();
   ctx.roundRect(28, 32, 312, 390, 22);
   ctx.fill();
   ctx.fillStyle = cardColours[index];
-  ctx.strokeStyle = "#17162e";
+  ctx.strokeStyle = "#202020";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.roundRect(20, 22, 312, 390, 22);
   ctx.fill();
   ctx.stroke();
   ctx.textAlign = "center";
-  ctx.fillStyle = "#17162e";
+  ctx.fillStyle = "#202020";
   ctx.font = "700 13px Inter";
   ctx.fillText("MY WORKRIGHT PERSONALITY", 176, 68);
   if (image) {
@@ -255,11 +255,11 @@ async function prepareShareImage(index) {
   } else {
     drawSymbol(ctx, index, 111, 128, 130);
   }
-  ctx.fillStyle = "#0754d8";
+  ctx.fillStyle = "#2455E6";
   ctx.font = '700 36px "Bricolage Grotesque"';
   const words = quiz.results[index].name.split(" ");
   words.forEach((word, i) => ctx.fillText(word, 176, 322 + i * 39, 280));
-  ctx.fillStyle = "#17162e";
+  ctx.fillStyle = "#202020";
   ctx.font = "600 12px Inter";
   ctx.fillText("Workright Personality Quiz", 176, 390);
   const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));

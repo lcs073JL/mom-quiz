@@ -213,3 +213,31 @@ dialog::backdrop{background:rgb(23 22 46 / 48%)}
 .question-navigation.first-question .button{width:calc((100% - 16px)/2)}
 .question-navigation .back-button{background:transparent;color:var(--ink);box-shadow:none}
 @media(max-width:899px){.question-navigation{gap:14px}.question-navigation.first-question .button{width:calc((100% - 14px)/2)}}
+
+/* Proposed palette v3 — separate colour exploration. */
+:root{--paper:#FFF6E8;--ink:#202020;--blue:#2455E6;--orange:#F24B43;--yellow:#fff2c7;--selected:#DDF45B;--lilac:#E8A6C7;--green:#0E7745}
+.wordmark{color:var(--green)}
+.highlight::before{background:#E8A6C7}
+.artwork::before{background:#E8A6C7}
+.artwork::after{background:#DDF45B}
+.art-accent{background:#F24B43}
+.art-card{background:#f7dce9}
+.answer{background:var(--paper);box-shadow:6px 6px 0 #E8A6C7}
+.answer:hover{background:#f7dce9}
+.answer[data-selected="true"]{background:#DDF45B;box-shadow:6px 6px 0 #0E7745}
+.answer[data-selected="true"] .radio::after{background:#0E7745}
+progress::-webkit-progress-value{background:#0E7745}
+progress::-moz-progress-bar{background:#0E7745}
+.takeaway-trigger{background:#FFF6E8;border-color:#0E7745;color:#0E7745;box-shadow:3px 3px 0 #DDF45B}
+.takeaway-trigger:hover{background:#DDF45B}
+.orange{color:#0E7745}
+.takeaway-panel{background:#f7dce9}
+.takeaway-panel:nth-child(2){background:#edf5cf}
+.takeaway-panel:nth-child(3){background:#fbe0d8}
+.profile p{background:#edf5cf}
+.profile p:nth-child(2){background:#f7dce9}
+.duo{background:#f7dce9;border-color:#0E7745}
+.duo .eyebrow{color:#0E7745}
+.button.secondary{background:#DDF45B;color:#202020}
+.share-status{background:#edf5cf;border-color:#0E7745;color:#202020}
+@media(max-width:899px){.answer{box-shadow:4px 5px 0 #E8A6C7}.answer[data-selected="true"]{box-shadow:4px 5px 0 #0E7745}}
