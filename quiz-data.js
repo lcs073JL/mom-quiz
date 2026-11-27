@@ -22,8 +22,8 @@ const quiz = {
     },
     {
       "n": 2,
-      "title": "How do you respond? 🎤",
-      "context": "One role catches your eye, and you’ve landed an interview! 🎉\n\nThe interview is going well until the interviewer asks,\n\n“Are you planning to get married soon?”\n\nThe question doesn’t seem to have anything to do with the job.",
+      "title": "How do you respond?",
+      "context": "One role catches your eye, and you’ve landed an interview! \n\nThe interview is going well until the interviewer asks,\n\n“Are you planning to get married soon?”\n\nThe question doesn’t seem to have anything to do with the job.",
       "answers": [
         "Ask how the question relates to the role before I answer",
         "Bring the conversation back to my skills and give an example of what I can do",
@@ -37,8 +37,8 @@ const quiz = {
     },
     {
       "n": 3,
-      "title": "Before you accept, what’s your first move to get clarity on your Key Employment Terms (KETs)? 🔎",
-      "context": "The interview went well, and the offer just landed! 🙌🏻\n\nYou open the contract and start picturing life in your new role.",
+      "title": "Before you accept, what’s your first move to get clarity on your Key Employment Terms (KETs)?",
+      "context": "The interview went well, and the offer just landed! \n\nYou open the contract and start picturing life in your new role.",
       "answers": [
         "Use MOM’s KETs verification tool to check my working arrangements",
         "Send HR my questions straight away so I can make a decision",
@@ -53,8 +53,8 @@ const quiz = {
     },
     {
       "n": 4,
-      "title": "What would you do first? 🤔",
-      "context": "KACHING! It’s payday! 🤑\n\nYou open your banking app and notice that the amount credited is lower than the monthly salary stated in your offer.",
+      "title": "What would you do first?",
+      "context": "KACHING! It’s payday! \n\nYou open your banking app and notice that the amount credited is lower than the monthly salary stated in your offer.",
       "answers": [
         "Comparing my payslip with my contract to see what explains the difference",
         "Sending HR a quick message to clarify the difference",
@@ -68,8 +68,8 @@ const quiz = {
     },
     {
       "n": 5,
-      "title": "While they investigate, what is your next move? 🫣",
-      "context": "Back in the office, you accidentally spill water onto your work laptop,\n\nand it refuses to turn on. 😩\n\nYou’ve informed your manager, and the IT department is checking the extent of the damage.",
+      "title": "While they investigate, what is your next move?",
+      "context": "Back in the office, you accidentally spill water onto your work laptop,\n\nand it refuses to turn on. \n\nYou’ve informed your manager, and the IT department is checking the extent of the damage.",
       "answers": [
         "Keep a record of what happened, and what IT finds because I want the facts to be clear",
         "I switch to my personal laptop to keep things moving while IT checks the damage",
@@ -84,8 +84,8 @@ const quiz = {
     },
     {
       "n": 6,
-      "title": "Before you decide, what would you ask first? 🤔",
-      "context": "Good Friday is coming up, and your manager asks you to help a colleague\n\nat an outreach event that day. 📆\n\nBut you’ve already made plans with your family.",
+      "title": "Before you decide, what would you ask first?",
+      "context": "Good Friday is coming up, and your manager asks you to help a colleague\n\nat an outreach event that day. \n\nBut you’ve already made plans with your family.",
       "answers": [
         "What the pay or off-in-lieu arrangement would be like",
         "What the shift involves and what I need to prepare beforehand",
@@ -99,8 +99,8 @@ const quiz = {
     },
     {
       "n": 7,
-      "title": "What would you do first? 🧠",
-      "context": "Three months into the job, your family starts planning a getaway. ✈️\n\nThey want to book before flight prices climb, but you’re still on your six-month probation.",
+      "title": "What would you do first?",
+      "context": "Three months into the job, your family starts planning a getaway. \n\nThey want to book before flight prices climb, but you’re still on your six-month probation.",
       "answers": [
         "Hold up, can I even take annual leave while I’m on probation?",
         "Getting my leave request in early so I can sort the dates before anyone books",
@@ -115,8 +115,8 @@ const quiz = {
     },
     {
       "n": 8,
-      "title": "What would you want to figure out first? 🤔",
-      "context": "A few months in, you and your friends meet up for dinner. 😋\n\nA friend in retail shares an update: they’ve moved into a higher job level, which has a higher minimum wage under the Progressive Wage Model (PWM). You start wondering what career progression could look like in your role.",
+      "title": "What would you want to figure out first?",
+      "context": "A few months in, you and your friends meet up for dinner. \n\nA friend in retail shares an update: they’ve moved into a higher job level, which has a higher minimum wage under the Progressive Wage Model (PWM). You start wondering what career progression could look like in your role.",
       "answers": [
         "Whether my role is covered and what minimum pay applies at my job level",
         "What skills I need to build so that I can start working towards my next job level",
@@ -131,8 +131,8 @@ const quiz = {
     },
     {
       "n": 9,
-      "title": "How would you ask for it? 🤔",
-      "context": "You’ve passed probation and found your rhythm at work. 🧘🏻‍♀️\n\nThe commute, though, still takes a chunk out of your day.\n\nYou’re thinking of asking to work from home one day a week.",
+      "title": "How would you ask for it?",
+      "context": "You’ve passed probation and found your rhythm at work. \n\nThe commute, though, still takes a chunk out of your day.\n\nYou’re thinking of asking to work from home one day a week.",
       "answers": [
         "Check the company’s policy so I know how to make the request",
         "Pitch a short trial and explain how I’ll keep my work on track",
@@ -147,8 +147,8 @@ const quiz = {
     },
     {
       "n": 10,
-      "title": "Before deciding, what would you do first? 🤔",
-      "context": "A friend who works in e-commerce needs a last-minute favour.\n\nThey ask if you can help out as a TikTok Shop Livestream host for a few weekends.\n\nA paid side quest? Tempting… 🤑",
+      "title": "Before deciding, what would you do first?",
+      "context": "A friend who works in e-commerce needs a last-minute favour.\n\nThey ask if you can help out as a TikTok Shop Livestream host for a few weekends.\n\nA paid side quest? Tempting…",
       "answers": [
         "Does my employment contract allow me to take on paid work outside my full-time job?",
         "Ask about the pay and what each session involves",

@@ -241,3 +241,110 @@ progress::-moz-progress-bar{background:#0E7745}
 .button.secondary{background:#DDF45B;color:#202020}
 .share-status{background:#edf5cf;border-color:#0E7745;color:#202020}
 @media(max-width:899px){.answer{box-shadow:4px 5px 0 #E8A6C7}.answer[data-selected="true"]{box-shadow:4px 5px 0 #0E7745}}
+
+/* Option B: distinguish the card shadow from the background artwork. */
+.art-card{box-shadow:9px 11px 0 var(--green)}
+.art-accent{background:#fbd0c9}
+.hero .art-card{box-shadow:9px 11px 0 var(--green)}
+.question-help{text-align:center;width:100%}
+.action-rays{display:inline-block;width:32px;height:32px;margin-left:10px;color:var(--green);vertical-align:top;flex:none;overflow:visible}
+.takeaway-section>.eyebrow{display:flex;align-items:center;gap:8px}
+.takeaway-section>.eyebrow .action-rays{width:23px;height:23px;margin:0}
+.result-title .action-rays{width:38px;height:38px;margin-top:2px}
+.share-title .action-rays{position:absolute;right:0;top:-8px;width:28px;height:28px;margin:0}
+@media(max-width:899px){.art-card,.hero .art-card{box-shadow:6px 7px 0 var(--green)}.result-title .action-rays{width:28px;height:28px}}
+
+/* Livelier coral balance: a distinct warm backdrop, separate from green shadows. */
+.art-accent{background:var(--orange);width:51%;height:32%;right:-1%;bottom:0;transform:rotate(9deg)}
+.artwork::before{width:98%;height:76%;background:var(--lilac)}
+.artwork.hero .art-accent{width:48%;height:43%;right:-1%;bottom:0}
+.takeaway-trigger{box-shadow:3px 3px 0 var(--orange)}
+
+/* Supporting SVGs are decorative and never intercept controls. */
+.supporting-graphic{position:absolute;z-index:2;width:clamp(70px,19%,120px);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 0 rgb(32 32 32 / 8%))}
+.hero .decor-pointing-hand{width:clamp(90px,17%,150px);right:0;top:2%;transform:rotate(-18deg)}
+.decor-thumbs-up{right:0;bottom:0;transform:rotate(12deg)}
+.decor-sparkle-cluster{left:0;top:0;width:22%;transform:rotate(-12deg)}
+@media(max-width:899px){
+ .hero .decor-pointing-hand{width:25%;right:-2%;top:-4%;transform:rotate(-14deg)}
+ .decor-thumbs-up{width:26%;right:-1%;bottom:-3%}
+ .decor-sparkle-cluster{width:22%;left:-1%;top:0}
+}
+
+/* Heading pointer and consistent question decoration. */
+.landing h1{position:relative;padding-right:100px}
+.header-pointer{position:absolute;right:0;top:0;width:100px;height:100px;transform:rotate(-20deg);pointer-events:none}
+.result-title{position:relative;padding-right:72px;min-height:72px}
+.result-heading-thumb{position:absolute;right:0;top:0;width:68px;height:68px;transform:rotate(8deg);pointer-events:none}
+@media(max-width:899px){
+ .landing h1{padding-right:56px}
+ .header-pointer{width:62px;height:62px;right:-5px;top:0;transform:rotate(-20deg)}
+ .quiz-layout .visual-column{padding-bottom:8px}
+ .result-title{padding-right:62px;min-height:62px}
+ .result-heading-thumb{width:58px;height:58px}
+}
+
+/* Keep the result gesture attached to the name, not the column edge. */
+.result-title{padding-right:0;min-height:0}
+.result-heading-thumb{position:static;display:inline-block;vertical-align:middle;width:.95em;height:.95em;margin-left:.16em;transform:rotate(8deg)}
+/* Position the hand underneath the heading and point up towards its final line. */
+.landing h1{padding-right:0;padding-bottom:70px}
+.header-pointer{top:auto;bottom:-5px;right:26%;width:82px;height:82px;transform:rotate(-12deg)}
+@media(max-width:899px){
+ .landing h1{padding-right:0;padding-bottom:58px}
+ .header-pointer{top:auto;bottom:-7px;right:19%;width:66px;height:66px;transform:rotate(-12deg)}
+ .result-title{padding-right:0;min-height:0}
+ .result-heading-thumb{width:.95em;height:.95em}
+}
+
+/* Warm colour exploration: palette-derived tints, clearer foreground contrast. */
+:root{--paper:#FFF6E8;--ink:#202020;--blue:#2455E6;--orange:#F24B43;--yellow:#FFF0B8;--selected:#DDF45B;--lilac:#E8A6C7;--green:#0E7745}
+.landing h1,.question-title,.result-title,.share-title{color:#0E7745}
+.highlight::before{background:#FFD6C4;transform:rotate(-2deg)}
+.artwork::before{background:#FFE3A4}
+.artwork::after{background:#F24B43}
+.art-accent{background:#2455E6}
+.art-card{background:#FFF0B8;box-shadow:9px 11px 0 #0E7745}
+.hero .art-card{background:#FFF6E8;box-shadow:9px 11px 0 #0E7745}
+.answer{background:#FFF0B8;box-shadow:6px 6px 0 #F5B3A2}
+.answer:hover{background:#FFE29E}
+.answer[data-selected="true"]{background:#DDF45B;box-shadow:6px 6px 0 #0E7745}
+.takeaway-trigger{background:#FFE0D2;color:#0E7745;box-shadow:3px 3px 0 #F24B43}
+.takeaway-title,.duo-title{color:#0E7745}
+.takeaway-panel{background:#FFF0B8}
+.takeaway-panel:nth-child(2){background:#E8F1D6}
+.takeaway-panel:nth-child(3){background:#FFE0D2}
+.profile p{background:#FFF0B8;box-shadow:5px 6px 0 #F5B3A2}
+.profile p:nth-child(2){background:#FFE0D2}
+.duo{background:#E8F1D6;border-color:#0E7745}
+.button.secondary{background:#FFF0B8}
+.action-rays{color:#F24B43}
+@media(max-width:899px){
+ .art-card,.hero .art-card{box-shadow:6px 7px 0 #0E7745}
+ .answer{box-shadow:4px 5px 0 #F5B3A2}
+ .answer[data-selected="true"]{box-shadow:4px 5px 0 #0E7745}
+}
+
+/* Bold option: cobalt and lime lead; coral punctuates a lighter canvas. */
+:root{--paper:#FFFCF5}
+body{background:#FFFCF5}
+.landing h1,.question-title,.result-title,.share-title,.takeaway-title,.duo-title{color:#2455E6}
+.wordmark{color:#F24B43}
+.highlight::before{background:#DDF45B}
+.artwork::before{background:#DDF45B}
+.artwork::after{background:#E8A6C7}
+.art-accent{background:#F24B43}
+.art-card,.hero .art-card{background:#FFFFFF;box-shadow:9px 11px 0 #2455E6}
+.answer{background:#FFFFFF;box-shadow:6px 6px 0 #DDF45B}
+.answer:hover{background:#F2F8D4}
+.answer[data-selected="true"]{background:#DDF45B;box-shadow:6px 6px 0 #2455E6}
+.takeaway-trigger{background:#FFFFFF;color:#2455E6;border-color:#2455E6;box-shadow:3px 3px 0 #F24B43}
+.takeaway-trigger:hover{background:#DDF45B}
+.takeaway-panel{background:#F0F4FF}
+.takeaway-panel:nth-child(2){background:#F1F7D8}
+.takeaway-panel:nth-child(3){background:#FCE7E0}
+.profile p{background:#FFFFFF;box-shadow:5px 6px 0 #DDF45B}
+.profile p:nth-child(2){background:#FCE7E0}
+.duo{background:#F0F4FF;border-color:#2455E6}
+.button.secondary{background:#DDF45B}
+@media(max-width:899px){.art-card,.hero .art-card{box-shadow:6px 7px 0 #2455E6}.answer{box-shadow:4px 5px 0 #DDF45B}.answer[data-selected="true"]{box-shadow:4px 5px 0 #2455E6}}

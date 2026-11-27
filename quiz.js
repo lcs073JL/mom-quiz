@@ -5,7 +5,7 @@ const menu = document.querySelector("#share-menu");
 const takeawayDialog = document.querySelector("#takeaway-dialog");
 const assets = window.workrightAssets;
 const symbols = ["star", "triangle", "square", "circle"];
-const cardColours = ["#E8A6C7", "#DDF45B", "#d6eadf", "#fbd0c9"];
+const cardColours = ["#FFF0B8", "#FFD6C4", "#E8F1D6", "#F5DCE8"];
 const resourcesUrl = "https://www.mom.gov.sg/employment-practices/employment-act/workright";
 const quizUrl = new URL(location.pathname, location.href).href;
 const selections = Array(quiz.questions.length).fill(null);
@@ -29,13 +29,22 @@ function button(label, action, style = "") {
   return `<button type="button" class="button ${style}" data-action="${action}">${escapeHtml(label)}</button>`;
 }
 
+function actionRays() {
+  return '<svg class="action-rays" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M10 17 8 4M20 20 29 7M24 29 37 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+
 function symbol(index) {
   return `<span class="symbol ${symbols[index]}" aria-hidden="true"></span>`;
+}
+
+function decorGraphic(name) {
+  return `<img class="supporting-graphic decor-${name}" src="assets/decor/${name}.svg" alt="" aria-hidden="true" draggable="false">`;
 }
 
 function artwork(label, imagePath = null, kind = "", index = null) {
   return `<div class="artwork ${kind} ${imagePath ? "has-image" : ""}" aria-label="${escapeHtml(label)}" role="img">
     <span class="art-accent" aria-hidden="true"></span>
+    ${kind === "hero" || index !== null ? "" : decorGraphic("sparkle-cluster") + decorGraphic("thumbs-up")}
     <div class="art-card ${index === null ? "" : "result-card"}" style="--card:${cardColours[index] || "#f4eafa"}">
       ${imagePath
         ? `<img class="artwork-image" src="${escapeHtml(imagePath)}" alt="">`
@@ -58,7 +67,7 @@ function show(name, markup) {
 }
 
 function landing() {
-  show("landing", `<h1>What’s your <span class="highlight">Workright</span><br>personality?</h1>
+  show("landing", `<h1>What’s your <span class="highlight">Workright</span><br>personality?<img class="header-pointer" src="assets/decor/pointing-hand.svg" alt="" aria-hidden="true"></h1>
     ${artwork("Landing artwork", assets.landing, "hero")}
     <p class="landing-lead">Explore 10 first-job scenarios and discover your workplace personality.</p>
     ${button("Start quiz", "start")}
@@ -92,7 +101,7 @@ function takeawayMarkup() {
       `<section class="takeaway-panel with-title"><h3>${title}</h3><p>${escapeHtml(rest[i * 2 + 1])}</p></section>`).join("")
     : rest.map(p => `<div class="takeaway-panel"><p>${escapeHtml(p)}</p></div>`).join("");
   return `<section class="takeaway-section" aria-labelledby="takeaway-title">
-    <p class="eyebrow orange">WORKRIGHT TAKEAWAY <span class="burst" aria-hidden="true"></span></p>
+    <p class="eyebrow orange">WORKRIGHT TAKEAWAY ${actionRays()}</p>
     <h2 class="takeaway-title" id="takeaway-title">${escapeHtml(first)}</h2>
     <div class="takeaway-panels">${panels}</div>
   </section>`;
@@ -116,7 +125,7 @@ function question() {
       <div class="answers" role="radiogroup" aria-labelledby="question-title">${answers}</div>
       <p class="sr-only" id="answer-status" role="status"></p>
       <div class="question-actions">
-        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog"><span aria-hidden="true">ⓘ</span> View takeaway</button>
+        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog">View takeaway</button>
         <div class="question-navigation ${step === 0 ? "first-question" : ""}">
           ${step > 0 ? '<button type="button" class="button back-button" data-action="previous">← Back</button>' : ""}
           <button type="button" class="button" data-action="next" ${selections[step] === null ? "disabled" : ""}>${step === quiz.questions.length - 1 ? "See my result →" : "Next question →"}</button>
@@ -149,7 +158,7 @@ function result() {
   show("result-layout", `<div class="visual-column">${artwork("Archetype artwork", assets.archetypes[winner], "", winner)}</div>
     <div class="content-column">
       <p class="eyebrow">YOUR WORKRIGHT PERSONALITY</p>
-      <h1 class="result-title">${escapeHtml(data.name)}<span class="burst" aria-hidden="true"></span></h1>
+      <h1 class="result-title">${escapeHtml(data.name)}<img class="result-heading-thumb" src="assets/decor/thumbs-up.svg" alt="" aria-hidden="true"></h1>
       <div class="profile">${paragraphs(data.body)}</div>
       <section class="duo" aria-labelledby="duo-title">
         <p class="eyebrow orange">YOUR WORKPLACE DUO</p>
@@ -179,7 +188,7 @@ function shareCard() {
 function sharePage() {
   show("share-layout", `<div class="visual-column">${shareCard()}</div>
     <div class="content-column">
-      <div class="share-heading"><h1 class="share-title">Share your result<span class="burst" aria-hidden="true"></span></h1>
+      <div class="share-heading"><h1 class="share-title">Share your result${actionRays()}</h1>
         <p class="share-intro">Send your personality card to friends or share the quiz link.</p></div>
       <div class="share-actions">
         ${button("Share result image", "share-image")}
@@ -232,7 +241,7 @@ async function prepareShareImage(index) {
   ctx.scale(3, 3);
   ctx.fillStyle = "#FFF6E8";
   ctx.fillRect(0, 0, 360, 450);
-  ctx.fillStyle = "#F24B43";
+  ctx.fillStyle = "#0E7745";
   ctx.beginPath();
   ctx.roundRect(28, 32, 312, 390, 22);
   ctx.fill();
