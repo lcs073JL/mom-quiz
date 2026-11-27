@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><ellipse cx="123" cy="202" rx="79" ry="13" fill="#E8A6C7"/>
+<path d="M64 161 55 125Q52 112 64 108Q75 105 81 119L86 132 86 53Q86 39 99 39Q112 39 112 53L112 108 117 101Q125 92 135 99L143 107Q154 99 163 109L170 118Q185 114 191 129L198 151Q201 164 190 179L167 202 94 202Q74 187 64 161Z" fill="#2455E6" stroke="#202020" stroke-width="5" stroke-linejoin="round"/>
+<path d="M112 109V136M142 109V139M170 120V143M86 133 102 153" stroke="#202020" stroke-width="5" stroke-linecap="round"/>
+<path d="M92 192H170V218H92Z" fill="#DDF45B" stroke="#202020" stroke-width="5" stroke-linejoin="round"/>
+<path d="M75 24 64 13M118 23 126 9M142 43 158 36" stroke="#F24B43" stroke-width="6" stroke-linecap="round"/></svg>
