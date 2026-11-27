@@ -77,34 +77,46 @@ function landing() {
     </div>`);
 }
 
-function shuffledOptions() {
-  const order = [0, 1, 2, 3];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  return order;
-}
-
 function startQuiz() {
   selections.fill(null);
-  answerOrders = quiz.questions.map(() => shuffledOptions());
+  answerOrders = quiz.questions.map(() => [0, 1, 2, 3]);
   step = 0;
   question();
+}
+
+function takeawayCopy(text, question) {
+  let html = escapeHtml(text);
+  for (const link of question.takeLinks || []) {
+    if (!/^https:\/\//.test(link.url)) continue;
+    const label = escapeHtml(link.text);
+    html = html.replace(label, `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+  }
+  return html;
 }
 
 function takeawayMarkup() {
   const q = quiz.questions[step];
   const [first, ...rest] = q.take;
   const panels = step === 0
-    ? ["Permanent employment", "Term contract employment", "Freelance role"].map((title, i) =>
-      `<section class="takeaway-panel with-title"><h3>${title}</h3><p>${escapeHtml(rest[i * 2 + 1])}</p></section>`).join("")
-    : rest.map(p => `<div class="takeaway-panel"><p>${escapeHtml(p)}</p></div>`).join("");
+    ? [0, 1, 2].map(i =>
+      `<section class="takeaway-panel with-title"><h3>${escapeHtml(rest[i * 2].replace(/^\d+\)\s*/, ""))}</h3><p>${takeawayCopy(rest[i * 2 + 1], q)}</p></section>`).join("")
+    : rest.map(p => `<div class="takeaway-panel"><p>${takeawayCopy(p, q)}</p></div>`).join("");
   return `<section class="takeaway-section" aria-labelledby="takeaway-title">
     <p class="eyebrow orange">WORKRIGHT TAKEAWAY ${actionRays()}</p>
-    <h2 class="takeaway-title" id="takeaway-title">${escapeHtml(first)}</h2>
+    <h2 class="takeaway-title" id="takeaway-title">${takeawayCopy(first, q)}</h2>
     <div class="takeaway-panels">${panels}</div>
   </section>`;
+}
+
+function questionContext(q) {
+  return q.context.split("\n\n").map(copy => {
+    let html = escapeHtml(copy);
+    if (q.n === 2) {
+      const quote = escapeHtml("“Are you planning to get married soon?”");
+      html = html.replace(quote, `<em class="interview-quote">${quote}</em>`);
+    }
+    return `<p>${html}</p>`;
+  }).join("");
 }
 
 function question() {
@@ -120,7 +132,7 @@ function question() {
     <div class="content-column">
       <div class="progress-group"><p class="eyebrow">QUESTION ${step + 1} OF ${quiz.questions.length}</p>
         <progress value="${step + 1}" max="${quiz.questions.length}" aria-label="Question ${step + 1} of ${quiz.questions.length}"></progress></div>
-      <div class="context">${paragraphs(q.context.split("\n\n"))}</div>
+      <div class="context">${questionContext(q)}</div>
       <h1 id="question-title" class="question-title">${escapeHtml(q.title)}</h1>
       <div class="answers" role="radiogroup" aria-labelledby="question-title">${answers}</div>
       <p class="sr-only" id="answer-status" role="status"></p>
@@ -166,8 +178,13 @@ function result() {
         <h2 class="duo-title" id="duo-title">${escapeHtml(data.duoHeading)}</h2>
         <div class="duo-copy">${paragraphs(data.duo)}</div>
       </section>
-      <a class="text-link" href="${resourcesUrl}" target="_blank" rel="noopener">Explore Workright resources</a>
-      ${button("Share my result", "share")}
+      <section class="result-cta" aria-labelledby="result-cta-title">
+        <h2 id="result-cta-title">Discover your work style. Understand your rights.</h2>
+        <p>Whatever your work style, understanding your employment rights and responsibilities helps you make more informed moves.</p>
+        <a class="text-link resources-link" href="${resourcesUrl}" target="_blank" rel="noopener noreferrer">Click here to explore MOM’s resources on employment terms, pay, leave and more!</a>
+        <p>Psst! Want to break the ice with your new colleagues? Share this quiz with them (and your friends), compare results and get the conversation going. You might even find your workplace duo!</p>
+        ${button("Share my result", "share")}
+      </section>
     </div>`);
 }
 

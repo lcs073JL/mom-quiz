@@ -348,3 +348,27 @@ body{background:#FFFCF5}
 .duo{background:#F0F4FF;border-color:#2455E6}
 .button.secondary{background:#DDF45B}
 @media(max-width:899px){.art-card,.hero .art-card{box-shadow:6px 7px 0 #2455E6}.answer{box-shadow:4px 5px 0 #DDF45B}.answer[data-selected="true"]{box-shadow:4px 5px 0 #2455E6}}
+
+/* Supplied logo lockups, independently cropped from original artwork. */
+.wordmark{display:block;flex:none;line-height:0}
+.workright-logo{display:block;width:210px;height:auto}
+.site-header .mom-logo{width:190px;height:auto}
+@media(max-width:899px){.workright-logo{width:145px}.site-header .mom-logo{width:132px}.site-header{gap:20px}}
+@media(max-width:360px){.workright-logo{width:130px}.site-header .mom-logo{width:118px}}
+
+/* Slide 21 closing message, shared by all four archetype results. */
+.result-cta{display:grid;gap:20px;width:100%;margin-top:8px;padding-top:28px;border-top:0}
+.result-cta h2{font-size:30px;line-height:1.15;color:var(--blue)}
+.result-cta p{font-size:16px}
+.result-cta .resources-link{display:block;text-align:left;padding:0;line-height:1.5;text-underline-offset:3px}
+.result-cta .button{margin-top:4px}
+@media(max-width:899px){.result-cta h2{font-size:26px}.result-cta p{font-size:15px}}
+
+.interview-quote{display:block;margin:14px 0;font-style:italic}
+
+/* One highlighted personality result card; paragraphs remain distinct within it. */
+.profile{background:#ECF6B4;border:2px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 7px 0 var(--blue);gap:16px}
+.profile p,.profile p:nth-child(2){background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+@media(max-width:899px){.profile{padding:20px;box-shadow:4px 5px 0 var(--blue)}.profile p{padding:0}}
+
+.profile p{font-weight:600}
