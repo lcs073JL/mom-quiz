@@ -44,7 +44,7 @@ function decorGraphic(name) {
 function artwork(label, imagePath = null, kind = "", index = null) {
   return `<div class="artwork ${kind} ${imagePath ? "has-image" : ""}" aria-label="${escapeHtml(label)}" role="img">
     <span class="art-accent" aria-hidden="true"></span>
-    ${kind === "hero" || index !== null ? "" : decorGraphic("sparkle-cluster") + decorGraphic("thumbs-up")}
+    
     <div class="art-card ${index === null ? "" : "result-card"}" style="--card:${cardColours[index] || "#f4eafa"}">
       ${imagePath
         ? `<img class="artwork-image" src="${escapeHtml(imagePath)}" alt="">`
@@ -67,7 +67,7 @@ function show(name, markup) {
 }
 
 function landing() {
-  show("landing", `<h1>What’s your <span class="highlight">Workright</span><br>personality?<img class="header-pointer" src="assets/decor/pointing-hand.svg" alt="" aria-hidden="true"></h1>
+  show("landing", `<h1>What’s your <span class="highlight">Workright</span><br>personality?</h1>
     ${artwork("Landing artwork", assets.landing, "hero")}
     <p class="landing-lead">Explore 10 first-job scenarios and discover your workplace personality.</p>
     ${button("Start quiz", "start")}
@@ -137,7 +137,7 @@ function question() {
       <div class="answers" role="radiogroup" aria-labelledby="question-title">${answers}</div>
       <p class="sr-only" id="answer-status" role="status"></p>
       <div class="question-actions">
-        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog">View takeaway</button>
+        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog">Know Your Rights</button>
         <div class="question-navigation ${step === 0 ? "first-question" : ""}">
           ${step > 0 ? '<button type="button" class="button back-button" data-action="previous">← Back</button>' : ""}
           <button type="button" class="button" data-action="next" ${selections[step] === null ? "disabled" : ""}>${step === quiz.questions.length - 1 ? "See my result →" : "Next question →"}</button>
