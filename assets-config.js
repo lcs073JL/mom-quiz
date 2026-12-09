@@ -2,6 +2,6 @@
 // Leave null entries to use the geometric placeholders.
 window.workrightAssets = {
   landing: null,
-  questions: Array(10).fill(null),
+  questions: Array.from({ length: 10 }, (_, i) => `assets/questions/question-${i + 1}.png`),
   archetypes: Array(4).fill(null)
 };

@@ -401,3 +401,9 @@ body{min-height:100dvh;display:flex;flex-direction:column}
  .quiz-layout .art-card{width:84%;aspect-ratio:1.3 / 1}
 }
 @media(max-width:360px){.site-footer{gap:20px}.site-footer .workright-logo{width:130px}.site-footer .mom-logo{width:118px}}
+
+/* Approved question illustrations: full square composition, no cropping. */
+.quiz-layout .artwork.has-image{aspect-ratio:1;margin:0}
+.quiz-layout .artwork.has-image .art-card{width:100%;aspect-ratio:1;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+.quiz-layout .artwork-image{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:899px){.quiz-layout .visual-column .artwork.has-image{width:min(100%,360px);aspect-ratio:1}}
