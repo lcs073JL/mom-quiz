@@ -417,3 +417,8 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 .mini-card.has-image .mini-art{width:100%;height:auto;max-width:190px;object-fit:contain}
 .mini-card.has-image figcaption{font-size:13px}
 @media(max-width:899px){.result-layout .visual-column .artwork.has-image{width:min(100%,340px);aspect-ratio:860 / 878}.mini-card.has-image .mini-art{width:100%;height:auto;max-width:150px}}
+
+/* Supplied landing illustration: preserve complete panoramic composition. */
+.landing .artwork.hero.has-image{aspect-ratio:auto;display:block;width:min(100%,1000px);margin:28px auto 20px}
+.landing .artwork.hero.has-image .art-card{display:block;width:100%;aspect-ratio:auto;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.landing .artwork.hero.has-image .artwork-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
