@@ -157,7 +157,7 @@ function score() {
 
 function miniCard(index) {
   const name = quiz.results[index].name;
-  return `<figure class="mini-card" style="--card:${cardColours[index]}">
+  return `<figure class="mini-card ${assets.archetypes[index] ? "has-image" : ""}" style="--card:${cardColours[index]}">
     ${assets.archetypes[index]
       ? `<img class="mini-art" src="${escapeHtml(assets.archetypes[index])}" alt="">`
       : symbol(index)}

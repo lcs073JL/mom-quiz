@@ -407,3 +407,13 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 .quiz-layout .artwork.has-image .art-card{width:100%;aspect-ratio:1;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
 .quiz-layout .artwork-image{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 @media(max-width:899px){.quiz-layout .visual-column .artwork.has-image{width:min(100%,360px);aspect-ratio:1}}
+
+/* Supplied result artwork includes its own illustrated card treatment. */
+.result-layout .artwork.has-image::before,.result-layout .artwork.has-image::after,.result-layout .artwork.has-image .art-accent{display:none}
+.result-layout .artwork.has-image{aspect-ratio:860 / 878}
+.result-layout .artwork.has-image .art-card{width:100%;aspect-ratio:auto}
+.result-layout .artwork-image{width:100%;height:auto;max-height:none}
+.mini-card.has-image{padding:0;background:transparent;border:0;box-shadow:none;gap:8px}
+.mini-card.has-image .mini-art{width:100%;height:auto;max-width:190px;object-fit:contain}
+.mini-card.has-image figcaption{font-size:13px}
+@media(max-width:899px){.result-layout .visual-column .artwork.has-image{width:min(100%,340px);aspect-ratio:860 / 878}.mini-card.has-image .mini-art{width:100%;height:auto;max-width:150px}}

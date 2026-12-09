@@ -3,5 +3,5 @@
 window.workrightAssets = {
   landing: null,
   questions: Array.from({ length: 10 }, (_, i) => `assets/questions/question-${i + 1}.png`),
-  archetypes: Array(4).fill(null)
+  archetypes: ["assets/archetypes/detail-detective.png", "assets/archetypes/go-getter.png", "assets/archetypes/boundary-keeper.png", "assets/archetypes/office-bestie.png"]
 };
