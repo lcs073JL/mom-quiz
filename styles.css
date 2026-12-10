@@ -422,3 +422,30 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 .landing .artwork.hero.has-image{aspect-ratio:auto;display:block;width:min(100%,1000px);margin:28px auto 20px}
 .landing .artwork.hero.has-image .art-card{display:block;width:100%;aspect-ratio:auto;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
 .landing .artwork.hero.has-image .artwork-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+
+/* Checkerboard theme — edit these values to recolour or resize the background. */
+:root{
+ --checker-cream:#FFFCF5;
+ --checker-blue:#C7E1EF;
+ --checker-glow:rgba(48,143,235,.78);
+ --checker-square:72px;
+}
+body{
+ background-color:var(--checker-cream);
+ background-image:
+  radial-gradient(ellipse at 50% 44%,var(--checker-glow) 0%,rgba(91,177,241,.42) 40%,transparent 76%),
+  conic-gradient(var(--checker-blue) 25%,var(--checker-cream) 0 50%,var(--checker-blue) 0 75%,var(--checker-cream) 0);
+ background-size:100% 100%,calc(var(--checker-square) * 2) calc(var(--checker-square) * 2);
+ background-repeat:no-repeat,repeat;
+}
+@media(max-width:899px){:root{--checker-square:38px}body{background-image:radial-gradient(ellipse at 50% 45%,var(--checker-glow) 0%,rgba(91,177,241,.40) 48%,transparent 88%),conic-gradient(var(--checker-blue) 25%,var(--checker-cream) 0 50%,var(--checker-blue) 0 75%,var(--checker-cream) 0)}}
+
+/* Rectangular result and share posters; original square duo art remains separate. */
+.result-layout .artwork.has-image.result-poster{aspect-ratio:700 / 970}
+.result-card-preview{width:100%;max-width:430px;margin:auto}
+.share-result-poster{display:block;width:100%;height:auto;object-fit:contain}
+.share-layout .visual-column{align-self:start}
+@media(max-width:899px){
+ .result-layout .visual-column .artwork.has-image.result-poster{width:min(100%,340px);aspect-ratio:700 / 970}
+ .result-card-preview{max-width:340px}
+}

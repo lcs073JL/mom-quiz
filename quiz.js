@@ -72,8 +72,8 @@ function landing() {
     <p class="landing-lead">Explore 10 first-job scenarios and discover your workplace personality.</p>
     ${button("Start quiz", "start")}
     <div class="landing-details">
-      <p>The quiz takes users through 10 relatable scenarios across their first-job journey, from choosing a working arrangement and reviewing an employment contract to navigating pay, leave, career progression, and even a side hustle.</p>
-      <p>Each answer corresponds to one of four Workright personalities, with their most-selected personality revealed at the end of the quiz. Along the way, every scenario is paired with a practical Workright takeaway, helping users better understand their employment rights and responsibilities.</p>
+      <p>From landing a job to learning the ropes, there’s plenty to figure out at the start of your career.</p>
+      <p>Take our Workright Quiz to get the lowdown on your rights and discover what your go-to moves say about your work personality.</p>
     </div>`);
 }
 
@@ -137,13 +137,13 @@ function question() {
       <div class="answers" role="radiogroup" aria-labelledby="question-title">${answers}</div>
       <p class="sr-only" id="answer-status" role="status"></p>
       <div class="question-actions">
-        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog">Know Your Rights</button>
+        <button type="button" class="takeaway-trigger" data-action="takeaway" aria-haspopup="dialog" aria-controls="takeaway-dialog">Give Me More Deets</button>
         <div class="question-navigation ${step === 0 ? "first-question" : ""}">
           ${step > 0 ? '<button type="button" class="button back-button" data-action="previous">← Back</button>' : ""}
           <button type="button" class="button" data-action="next" ${selections[step] === null ? "disabled" : ""}>${step === quiz.questions.length - 1 ? "See my result →" : "Next question →"}</button>
         </div>
       </div>
-      <p class="question-help">Select an answer to continue. Takeaway is optional.</p>
+      <p class="question-help">Select an answer to continue.</p>
     </div>`);
 }
 
@@ -167,7 +167,7 @@ function miniCard(index) {
 
 function result() {
   const data = quiz.results[winner];
-  show("result-layout", `<div class="visual-column">${artwork("Archetype artwork", assets.archetypes[winner], "", winner)}</div>
+  show("result-layout", `<div class="visual-column">${artwork(quiz.results[winner].name + " result card", assets.resultCards[winner], "result-poster", winner)}</div>
     <div class="content-column">
       <p class="eyebrow">YOUR WORKRIGHT PERSONALITY</p>
       <h1 class="result-title">${escapeHtml(data.name)}<img class="result-heading-thumb" src="assets/decor/thumbs-up.svg" alt="" aria-hidden="true"></h1>
@@ -189,17 +189,7 @@ function result() {
 }
 
 function shareCard() {
-  return `<div class="artwork" role="img" aria-label="${escapeHtml(quiz.results[winner].name)} share card">
-    <span class="art-accent" aria-hidden="true"></span>
-    <figure class="art-card share-card" style="--card:${cardColours[winner]};background:${cardColours[winner]}">
-      <p class="eyebrow">MY WORKRIGHT PERSONALITY</p>
-      ${assets.archetypes[winner]
-        ? `<img class="share-art" src="${escapeHtml(assets.archetypes[winner])}" alt="">`
-        : symbol(winner)}
-      <strong>${escapeHtml(quiz.results[winner].name)}</strong>
-      <small>Workright Personality Quiz</small>
-    </figure>
-  </div>`;
+  return `<div class="result-card-preview"><img class="share-result-poster" src="${escapeHtml(assets.resultCards[winner])}" alt="${escapeHtml(quiz.results[winner].name)} personality result card"></div>`;
 }
 
 function sharePage() {
@@ -244,52 +234,10 @@ function drawSymbol(ctx, index, x, y, size) {
 }
 
 async function prepareShareImage(index) {
-  await document.fonts.ready;
-  let image = null;
-  if (assets.archetypes[index]) {
-    image = new Image();
-    image.src = assets.archetypes[index];
-    await image.decode();
-  }
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1350;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(3, 3);
-  ctx.fillStyle = "#FFF6E8";
-  ctx.fillRect(0, 0, 360, 450);
-  ctx.fillStyle = "#0E7745";
-  ctx.beginPath();
-  ctx.roundRect(28, 32, 312, 390, 22);
-  ctx.fill();
-  ctx.fillStyle = cardColours[index];
-  ctx.strokeStyle = "#202020";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(20, 22, 312, 390, 22);
-  ctx.fill();
-  ctx.stroke();
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#202020";
-  ctx.font = "700 13px Inter";
-  ctx.fillText("MY WORKRIGHT PERSONALITY", 176, 68);
-  if (image) {
-    const scale = Math.min(170 / image.width, 170 / image.height);
-    const width = image.width * scale;
-    const height = image.height * scale;
-    ctx.drawImage(image, 176 - width / 2, 104 + (170 - height) / 2, width, height);
-  } else {
-    drawSymbol(ctx, index, 111, 128, 130);
-  }
-  ctx.fillStyle = "#2455E6";
-  ctx.font = '700 36px "Bricolage Grotesque"';
-  const words = quiz.results[index].name.split(" ");
-  words.forEach((word, i) => ctx.fillText(word, 176, 322 + i * 39, 280));
-  ctx.fillStyle = "#202020";
-  ctx.font = "600 12px Inter";
-  ctx.fillText("Workright Personality Quiz", 176, 390);
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-  if (!blob) throw new Error("PNG generation failed");
+  // Share the supplied complete PNG, byte for byte, without canvas recomposition.
+  const response = await fetch(assets.resultCards[index]);
+  if (!response.ok) throw new Error("Result card could not be loaded");
+  const blob = await response.blob();
   return new File([blob], `workright-${quiz.results[index].name.toLowerCase().replaceAll(" ", "-")}.png`, { type: "image/png" });
 }
 
